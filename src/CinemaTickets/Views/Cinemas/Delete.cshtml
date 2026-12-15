@@ -1,4 +1,4 @@
-﻿@model Cinema
+@model Cinema
 
 @{
     ViewData["Title"] = "Delete cinema";
@@ -6,9 +6,7 @@
 
 <div class="row text">
     <div class="col-md-8 offset-2">
-        <p>
-            <h1>Delete confirmation for @Model.Name</h1>
-        </p>
+        <h1>Delete confirmation for @Model.Name</h1>
         <div class="row">
             <div class="col-md-8 offset-2">
                 <div class="form-group text-center">
@@ -33,7 +31,7 @@
                 <div class="form-group">
                     <form asp-action="Delete">
                         <input type="hidden" asp-for="Id" />
-                        <input type="submit" value="Confirm" class="btn btn-danger float-right" />
+                        <input type="submit" value="Confirm" class="btn btn-danger float-end" />
                     </form>
                     <a class="btn btn-outline-secondary" asp-action="Index">Show All</a>
                 </div>

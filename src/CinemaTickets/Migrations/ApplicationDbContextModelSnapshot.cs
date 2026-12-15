@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208115529_UpdateModel";
+    public override string LastMigrationId => "20261215120000_ConvertMoviePriceToDecimal";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -303,22 +303,26 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.Property<string>("Description")
+                    .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTime>("EndDate")
                     .HasColumnType("datetime2");
 
                 b.Property<string>("ImageURL")
+                    .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<int>("MovieCategory")
                     .HasColumnType("int");
 
                 b.Property<string>("Name")
+                    .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<double?>("Price")
-                    .HasColumnType("float");
+                b.Property<decimal>("Price")
+                    .HasPrecision(10, 2)
+                    .HasColumnType("decimal(10,2)");
 
                 b.Property<int>("ProducerId")
                     .HasColumnType("int");

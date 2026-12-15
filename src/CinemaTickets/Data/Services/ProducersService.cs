@@ -1,46 +1,30 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
-namespace cinemaTickets.Data.Services
+namespace cinemaTickets.Data.Services;
+
+public sealed class ProducersService : EntityService<Producer>, IProducersService
 {
-    public class ProducersService:IProducersService
+    private readonly ILogger<ProducersService> _logger;
+
+    public ProducersService(ApplicationDbContext db, ILogger<EntityService<Producer>> entityLogger,
+        ILogger<ProducersService> logger) : base(db, entityLogger)
     {
-        private readonly ApplicationDbContext _db;
-        public ProducersService(ApplicationDbContext db)
+        _logger = logger;
+    }
+
+    public override async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var producer = await Db.Producers.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+        if (producer is null)
         {
-            _db = db;
-        }
-        public async Task<IEnumerable<Producer>> GetAll()
-        {
-            var allProducers = await _db.Producers.ToListAsync();
-            return allProducers;
-        }
-        public void Add(Producer producer)
-        {
-            _db.Producers.Add(producer);
-            _db.SaveChanges();
+            _logger.LogWarning("Producer with id {ProducerId} was not found for deletion.", id);
+            return;
         }
 
-        public async Task Delete(int Id)
-        {
-            var producer = await _db.Actors.FirstOrDefaultAsync(n => n.Id == Id);
-            _db.Actors.Remove(producer);
-            await _db.SaveChangesAsync();
-        }
-
-
-
-        public async Task<Producer> GetById(int id)
-        {
-            var producer = await _db.Producers.FirstOrDefaultAsync(x => x.Id == id);
-            return producer;
-        }
-
-        public async Task<Producer> Update(int Id, Producer newProducer)
-        {
-            _db.Producers.Update(newProducer);
-            _db.SaveChangesAsync();
-            return newProducer;
-        }
+        Db.Producers.Remove(producer);
+        await Db.SaveChangesAsync(cancellationToken);
+        _logger.LogInformation("Deleted producer {ProducerId}.", id);
     }
 }

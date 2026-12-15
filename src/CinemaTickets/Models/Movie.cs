@@ -1,33 +1,36 @@
-﻿using cinemaTickets.Data.Enums;
+using cinemaTickets.Data.Enums;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace cinemaTickets.Models
+namespace cinemaTickets.Models;
+
+public class Movie
 {
-    public class Movie
-    {
-        [Key]
-        public int Id { get; set; }
+    public int Id { get; set; }
 
-        public string? Name { get; set; }
-        public string? Description { get; set; }
-        public double? Price { get; set; }
-        public string? ImageURL { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
-        public MovieCategory MovieCategory { get; set; }
-        //Relationships
-        public List<Actor_Movie>? Actors_Movies { get; set; }
+    [Required]
+    public string Name { get; set; } = string.Empty;
 
-        //Cinema
-        public int CinemaId { get; set; }
-        [ForeignKey("CinemaId")]
-        public Cinema? Cinema { get; set; }
+    [Required]
+    public string Description { get; set; } = string.Empty;
 
-        //Producer
-        public int ProducerId { get; set; }
-        [ForeignKey("ProducerId")]
-        public Producer Producer { get; set; }
+    [Range(typeof(decimal), "0.01", "99999999.99")]
+    [Column(TypeName = "decimal(10,2)")]
+    public decimal Price { get; set; }
 
-    }
+    
+    [RegularExpression(@"^/images/[A-Za-z0-9._/-]+$", ErrorMessage = "Използвайте локално изображение от wwwroot/images/.")]
+    public string ImageURL { get; set; } = "/images/placeholder.svg";
+
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public MovieCategory MovieCategory { get; set; }
+
+    public List<Actor_Movie> Actors_Movies { get; set; } = [];
+
+    public int CinemaId { get; set; }
+    public Cinema Cinema { get; set; } = null!;
+
+    public int ProducerId { get; set; }
+    public Producer Producer { get; set; } = null!;
 }

@@ -1,4 +1,4 @@
-﻿@model Actor
+@model Actor
 
 @{
     ViewData["Title"] = "Details of the actor";
@@ -6,9 +6,7 @@
 
 <div class="row text">
     <div class="col-md-8 offset-2">
-        <p>
-            <h1>Details for @Model.FullName</h1>
-        </p>
+        <h1>Details for @Model.FullName</h1>
         <div class="row">
             <div class="col-md-8 offset-2">
                 <div class="form-group text-center">
@@ -32,7 +30,7 @@
 
                 <div class="form-group">
                    
-                    <a class="btn btn-outline-success float-right" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+                    <a class="btn btn-outline-success float-end" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
                     
                     <a class="btn btn-outline-secondary" asp-action="Index">Show All</a>
                 </div>
