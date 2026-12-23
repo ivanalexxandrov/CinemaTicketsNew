@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Image placeholder">
-  <rect width="640" height="420" fill="#e9ecef"/>
-  <rect x="220" y="115" width="200" height="145" rx="12" fill="#adb5bd"/>
-  <circle cx="280" cy="165" r="22" fill="#e9ecef"/>
-  <path d="M235 235l58-55 40 38 32-28 40 45z" fill="#e9ecef"/>
-  <text x="320" y="315" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#495057">No image available</text>
-</svg>

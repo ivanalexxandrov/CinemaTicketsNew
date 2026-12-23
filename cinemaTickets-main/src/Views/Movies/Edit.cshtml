@@ -1,0 +1,15 @@
+@model MovieFormModel
+@{
+    ViewData["Title"] = "Edit movie";
+}
+
+<h1>Edit movie</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <partial name="_MovieFormFields" model="Model" />
+    <button type="submit" class="btn btn-success">Save changes</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

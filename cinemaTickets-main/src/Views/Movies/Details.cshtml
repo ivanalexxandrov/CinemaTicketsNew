@@ -1,0 +1,21 @@
+@model Movie
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<article class="card mx-auto" style="max-width: 760px;">
+    <img src="@Model.ImageURL" class="card-img-top" alt="@Model.Name" />
+    <div class="card-body">
+        <h1 class="card-title h2">@Model.Name</h1>
+        <p class="card-text">@Model.Description</p>
+        <dl class="row">
+            <dt class="col-sm-4">Price</dt><dd class="col-sm-8">@Model.Price.ToString("C")</dd>
+            <dt class="col-sm-4">Category</dt><dd class="col-sm-8">@Model.MovieCategory</dd>
+            <dt class="col-sm-4">Cinema</dt><dd class="col-sm-8">@Model.Cinema?.Name</dd>
+            <dt class="col-sm-4">Producer</dt><dd class="col-sm-8">@Model.Producer?.FullName</dd>
+            <dt class="col-sm-4">Dates</dt><dd class="col-sm-8">@Model.StartDate.ToString("d") – @Model.EndDate.ToString("d")</dd>
+        </dl>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to movies</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    </div>
+</article>
